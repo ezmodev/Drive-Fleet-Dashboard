@@ -1,6 +1,6 @@
 # Drive Fleet driver app API, v1 (draft, 2026-12-19)
 
-Status: Auth, Config, consent and pairing are built (Drive-Fleet-Dashboard). Shifts, trips, telemetry, fault codes and heartbeat come next.
+Status (2026-12-20): everything below is built in Drive-Fleet-Dashboard (github.com/ezmodev/Drive-Fleet-Dashboard), except fuel fill-ups.
 
 Proposed by the mobile thread for DRIVE-18. The backend thread owns the server side; change it here and tell the mobile thread.
 
@@ -13,6 +13,11 @@ Proposed by the mobile thread for DRIVE-18. The backend thread owns the server s
   Switch on `status` + `message`: 401 = token expired/invalid (refresh, then sign in again), 403 `DRIVER_DISABLED` = stop tracking and sign out,
   401 `ACCOUNT_LOCKED` = too many wrong passwords (try later), 429 `TOO_MANY_ATTEMPTS`, 400 `fieldErrors` = field -> problem.
 - Writes that repeat an id already stored answer `202 {"accepted":true,"duplicate":true}`; the phone treats that as sent.
+- 422 = the server will never store this write; drop it from the queue (count it in heartbeat `rejected`). Codes:
+  `UNKNOWN_SHIFT` (not this driver's shift, or never sent), `UNKNOWN_TRIP`, `UNKNOWN_VEHICLE` (not in the company),
+  `OUTSIDE_SHIFT` (a time outside the shift's window, see Telemetry).
+- 409 `ID_TAKEN`: a phone-made id that another driver already used (should never happen with random UUIDs).
+- 400: a time more than 5 minutes in the future, or before 2025.
 
 ## Auth
 POST /auth/driver/login
@@ -38,9 +43,10 @@ POST /me/pair {"adapterAddress":"00:1D:A5:68:98:8B"} -> 200 vehicle object (as i
   The driver is on that vehicle from now on (its previous driver is released).
 
 ## Shift and trips
-POST  /shifts        {"id":"uuid","vehicleId":42,"startedAt":...} -> 202
-PATCH /shifts/{id}   {"endedAt":...} -> 202
-POST  /trips         {"id":"uuid","shiftId":"uuid","vehicleId":42,"startedAt":...} -> 202
+POST  /shifts        {"id":"uuid","vehicleId":42|null,"startedAt":...} -> 202
+                     A shift of this driver that was never ended is ended at this startedAt.
+PATCH /shifts/{id}   {"endedAt":...} -> 202   (also ends the shift's trips that are still open; their PATCH may still follow)
+POST  /trips         {"id":"uuid","shiftId":"uuid","vehicleId":42|null,"startedAt":...} -> 202   (vehicleId null = the shift's)
 PATCH /trips/{id}    {"endedAt":...,"meters":12345.6,"litres":1.23,"fuelMethod":"RATE|MAF|SPEED_DENSITY|NONE",
                       "maxKmh":96,"harshBrakes":1,"harshAccels":0,"overSpeedCount":2,"overSpeedSeconds":40,"idleSeconds":300,"score":87} -> 202
 
@@ -51,10 +57,15 @@ POST /telemetry/batch
  "obd":[{"t":...,"rpm":1850,"kmh":41,"coolantC":88,"volts":13.9,"lph":3.2,"fuelPct":61}],      (any field may be null)
  "events":[{"id":"uuid","type":"HARSH_BRAKE|HARSH_ACCEL|SPEEDING|IDLING|FAULT|TRACKING_GAP|CRASH","t":...,"lat":..,"lon":..,"value":14.2,"durationSeconds":null,"code":"P0301 (FAULT only)"}]}
 -> 202 {"accepted":true,"duplicate":false}
-Server rejects (422 message OUTSIDE_SHIFT) points when the shift is not open.
+Up to 720 points, 720 obd readings and 200 events per batch.
+Queued batches may arrive late (after the shift ended, or hours later): the server checks every time against the
+shift's OWN window, from startedAt - 2 min to endedAt + 2 min (or now + 5 min while the shift is open). If any time is
+outside it, the whole batch gets 422 OUTSIDE_SHIFT. tripId must be a trip of the same shift (else 422 UNKNOWN_TRIP).
+Events (except IDLING) become dashboard alerts, once per event id.
 
 ## Fault codes
 POST /dtcs {"vehicleId":42,"t":...,"mil":true,"codes":[{"code":"P0301","firstSeenAt":...,"lastSeenAt":...,"cleared":false}]} -> 202
+  Kept per vehicle and code. A code that is new, or back after being cleared, raises one alert.
 
 ## Heartbeat (every 60 s during the shift, also parked)
 POST /heartbeat
@@ -62,6 +73,12 @@ POST /heartbeat
  "bluetooth":"CONNECTED|SEARCHING|OFF|NO_PERMISSION","gps":"OK|WEAK|OFF|NO_PERMISSION","batteryPct":78,"charging":true,
  "appVersion":"build-57","queueSize":3,"rejected":0}
 -> 204
+No heartbeat or point for 5 minutes during an open shift = the dashboard shows the driver OFFLINE and raises one alert.
+
+## Dashboard side (manager cookie; for reference)
+GET /live (drivers with status DRIVING|ON_SHIFT|OFFLINE|OFF_SHIFT and last position) · GET /live/stream (SSE events
+"driver" and "alert") · GET /alerts?open=true · POST /alerts/{id}/ack · GET /shifts, /trips (?driverId&vehicleId&from&to,
+ISO times, default last 7 days) · GET /trips/{id} (route + events) · GET /vehicles/{id}/dtcs
 
 ## Later (not in this first app PR)
 POST /fuel-fillups (multipart: json + receipt photo)

@@ -89,7 +89,7 @@ public class DriverAppService {
     }
 
     /** The calling driver; a disabled driver gets 403 DRIVER_DISABLED so the app stops tracking and signs out. */
-    private Driver currentDriver() {
+    public Driver currentDriver() {
         Driver driver = driverDao.findByIdAndCompanyId(tenantService.driverId(), tenantService.companyId())
                 .orElseThrow(() -> new NotFoundException("Driver not found"));
         if (driver.getStatus() != DriverStatus.ACTIVE || driver.getUser().isDisabled()) {

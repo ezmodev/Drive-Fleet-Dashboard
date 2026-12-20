@@ -9,4 +9,5 @@
          Never edit a changeset that has run: add a new file. -->
     <include file="db/changelog/V__1_core_schema.sql"/>
     <include file="db/changelog/V__2_roles.sql"/>
+    <include file="db/changelog/V__3_tracking.sql"/>
 </databaseChangeLog>
