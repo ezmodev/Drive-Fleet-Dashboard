@@ -20,6 +20,7 @@ export const routes: Routes = [
       { path: 'alerts', data: { roles: MANAGER }, loadComponent: () => import('./features/alerts/alerts.component').then(m => m.AlertsComponent) },
       { path: 'trips', data: { roles: MANAGER }, loadComponent: () => import('./features/trips/trips-list.component').then(m => m.TripsListComponent) },
       { path: 'trips/:id', data: { roles: MANAGER }, loadComponent: () => import('./features/trips/trip-detail.component').then(m => m.TripDetailComponent) },
+      { path: 'fuel', data: { roles: MANAGER }, loadComponent: () => import('./features/fuel/fuel.component').then(m => m.FuelComponent) },
       { path: 'profile', loadComponent: () => import('./features/auth/profile.component').then(m => m.ProfileComponent) },
       { path: 'vehicles', data: { roles: MANAGER }, loadComponent: () => import('./features/vehicles/vehicles-list.component').then(m => m.VehiclesListComponent) },
       { path: 'vehicles/new', data: { roles: MANAGER }, loadComponent: () => import('./features/vehicles/vehicle-form.component').then(m => m.VehicleFormComponent) },

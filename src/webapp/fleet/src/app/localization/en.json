@@ -17,7 +17,8 @@
     "SAVE": "Save",
     "SAVED": "Saved successfully",
     "SEARCH": "Search…",
-    "STATUS": "Status"
+    "STATUS": "Status",
+    "DELETE": "Delete"
   },
   "NAV": {
     "MAIN": "Main",
@@ -32,7 +33,8 @@
     "COLLAPSE": "Collapse",
     "LIVE_MAP": "Live map",
     "ALERTS": "Alerts",
-    "TRIPS": "Trips & scores"
+    "TRIPS": "Trips & scores",
+    "FUEL": "Fuel"
   },
   "HEADER": {
     "COMPANY": "Company",
@@ -127,7 +129,9 @@
     "ARCHIVE": "Archive",
     "UNARCHIVE": "Restore",
     "ARCHIVE_CONFIRM": "Archive {{plate}}? Its driver is taken off it and its history is kept.",
-    "EMPTY": "No vehicles yet"
+    "EMPTY": "No vehicles yet",
+    "TANK": "Fuel tank (litres)",
+    "TANK_HINT": "Optional. Lets the system check how much the tank really took at each fill-up."
   },
   "DRIVERS": {
     "TITLE": "Drivers",
@@ -216,7 +220,8 @@
       "TRACKING_GAP": "Tracking gap",
       "DTC": "Fault code",
       "OFFLINE": "Phone offline",
-      "IDLING": "Idling"
+      "IDLING": "Idling",
+      "FUEL_GAP": "Fuel gap"
     }
   },
   "ERRORS": {
@@ -252,7 +257,8 @@
     "ADAPTER_ADDRESS": "Enter an address like 00:1D:A5:68:98:8B",
     "TIMEZONE": "Unknown time zone, e.g. Africa/Cairo",
     "DAYS": "Pick at least one valid day",
-    "HOURS": "Start and end must be different"
+    "HOURS": "Start and end must be different",
+    "FUTURE": "This time is in the future"
   },
   "LIVE": {
     "TITLE": "Live map",
@@ -308,5 +314,58 @@
     "NO_EVENTS": "No events on this trip",
     "START": "Start",
     "END": "End"
+  },
+  "FUEL": {
+    "TITLE": "Fuel",
+    "SUBTITLE": "Fill-ups and receipts compared with what the engine used",
+    "ADD": "Add fill-up",
+    "VEHICLE": "Vehicle",
+    "DRIVER": "Driver",
+    "FILLED_AT": "Filled at",
+    "LITRES": "Litres",
+    "AMOUNT": "Amount paid",
+    "PRICE": "Price / L",
+    "ODOMETER": "Odometer (km)",
+    "FULL_TANK": "Filled to full",
+    "FULL_TANK_HINT": "Needed to compare with the engine",
+    "PARTIAL": "Not full",
+    "STATION": "Station",
+    "NOTE": "Note",
+    "RECEIPT": "Receipt photo",
+    "BOUGHT": "Fuel bought",
+    "SPENT": "Spent",
+    "MEASURED": "Engine measured",
+    "GAPS": "Fill-ups to check",
+    "ALL_VEHICLES": "All vehicles",
+    "FILLUPS": "Fill-ups",
+    "KM": "Km",
+    "PER_100": "L / 100 km",
+    "FILLUPS_TITLE": "Fill-ups",
+    "GAP_RULE": "Marked when paid litres are over {{pct}}% above what was measured (change it in Settings)",
+    "CHECK": "Check",
+    "VIEW_RECEIPT": "View receipt",
+    "NO_RECEIPT": "No receipt photo",
+    "ENGINE_SINCE": "Engine used {{litres}} L since the last fill-up",
+    "TANK_ROSE": "Tank rose {{litres}} L",
+    "WHY_FIRST": "First fill-up of this vehicle: nothing to compare yet",
+    "WHY_PARTIAL": "Not filled to full: cannot compare",
+    "WHY_NO_FUEL_DATA": "{{n}} trip(s) without fuel measurement since the last fill-up",
+    "WHY_NO_DATA": "No engine data to compare",
+    "GAP_DETAIL": "{{litres}} L more than measured",
+    "EMPTY": "No fill-ups in these days",
+    "EMPTY_HINT": "Drivers add them from the app with a receipt photo, or add one here.",
+    "DELETE": "Delete fill-up",
+    "DELETE_CONFIRM": "Delete the fill-up of {{litres}} L for {{plate}} and its receipt?",
+    "RECEIPT_TOO_LARGE": "The receipt photo is too large (5 MB at most).",
+    "RECEIPT_NOT_IMAGE": "The receipt must be a JPEG, PNG or WebP photo.",
+    "SOURCE": {
+      "APP": "From the driver app",
+      "DASHBOARD": "Entered in the dashboard"
+    },
+    "STATUS": {
+      "OK": "Matches",
+      "GAP": "Paid more than used",
+      "UNKNOWN": "Not checked"
+    }
   }
 }

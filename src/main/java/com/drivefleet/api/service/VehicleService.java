@@ -122,7 +122,7 @@ public class VehicleService {
         VehicleModel.Ref driver = current == null ? null
                 : new VehicleModel.Ref(current.getDriver().getId(), current.getDriver().getName());
         return new VehicleModel(v.getId(), v.getPlate(), v.getMake(), v.getModel(), v.getYear(), v.getFuelType(),
-                v.getEngineLitres(), v.getOdometerKm(), v.getAdapterAddress(), v.isArchived(), driver);
+                v.getEngineLitres(), v.getTankLitres(), v.getOdometerKm(), v.getAdapterAddress(), v.isArchived(), driver);
     }
 
     private static void apply(Vehicle v, VehicleRequest r, String plate, String adapter) {
@@ -132,6 +132,7 @@ public class VehicleService {
         v.setYear(r.year());
         v.setFuelType(r.fuelType());
         v.setEngineLitres(r.engineLitres());
+        v.setTankLitres(r.tankLitres());
         v.setOdometerKm(r.odometerKm());
         v.setAdapterAddress(adapter);
     }

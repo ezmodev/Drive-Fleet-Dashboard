@@ -57,6 +57,7 @@ export interface Vehicle {
   year: number | null;
   fuelType: FuelType;
   engineLitres: number | null;
+  tankLitres: number | null;
   odometerKm: number | null;
   adapterAddress: string | null;
   archived: boolean;
@@ -107,7 +108,7 @@ export interface LiveDriver {
   queueSize: number | null;
 }
 
-export type AlertType = 'CRASH' | 'SPEEDING' | 'FAULT' | 'HARSH_BRAKE' | 'HARSH_ACCEL' | 'TRACKING_GAP' | 'DTC' | 'OFFLINE';
+export type AlertType = 'CRASH' | 'SPEEDING' | 'FAULT' | 'HARSH_BRAKE' | 'HARSH_ACCEL' | 'TRACKING_GAP' | 'DTC' | 'OFFLINE' | 'FUEL_GAP';
 export type Severity = 'HIGH' | 'MEDIUM' | 'LOW';
 
 export interface FleetAlert {
@@ -151,4 +152,55 @@ export interface TripDetail {
   trip: Trip;
   route: { t: string; lat: number; lon: number; kmh: number | null }[];
   events: { id: string; type: string; t: string; lat: number | null; lon: number | null; value: number | null; durationSeconds: number | null; code: string | null }[];
+}
+
+/** OK: paid about what was measured; GAP: paid more than measured by over the company's fuel gap %; UNKNOWN: nothing to compare. */
+export type FuelCheckStatus = 'OK' | 'GAP' | 'UNKNOWN';
+
+export interface FuelCheck {
+  status: FuelCheckStatus;
+  sinceAt: string | null;
+  engineLitres: number | null;
+  meters: number | null;
+  tripsWithoutFuel: number | null;
+  tankRiseLitres: number | null;
+  gapLitres: number | null;
+}
+
+export interface FuelFillup {
+  id: string;
+  vehicleId: number;
+  plate: string;
+  driverId: number | null;
+  driverName: string | null;
+  filledAt: string;
+  litres: number;
+  amount: number | null;
+  pricePerLitre: number | null;
+  odometerKm: number | null;
+  fullTank: boolean;
+  station: string | null;
+  note: string | null;
+  lat: number | null;
+  lon: number | null;
+  source: 'APP' | 'DASHBOARD';
+  hasReceipt: boolean;
+  receivedAt: string;
+  check: FuelCheck;
+}
+
+export interface VehicleFuel {
+  vehicleId: number;
+  plate: string;
+  fillups: number;
+  litres: number;
+  amount: number;
+  engineLitres: number;
+  km: number;
+}
+
+export interface FuelReport {
+  gapPct: number;
+  fillups: FuelFillup[];
+  vehicles: VehicleFuel[];
 }

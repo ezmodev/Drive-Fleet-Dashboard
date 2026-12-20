@@ -1,6 +1,7 @@
 import { ChangeDetectionStrategy, Component, OnInit, computed, effect, inject, signal, untracked } from '@angular/core';
 import { DecimalPipe } from '@angular/common';
 import { FormsModule } from '@angular/forms';
+import { RouterLink } from '@angular/router';
 import { TranslatePipe } from '@ngx-translate/core';
 import { ApiService } from '../../core/api.service';
 import { LiveService } from '../../core/live.service';
@@ -14,7 +15,7 @@ import { SEVERITY_TONE } from '../../shared/map';
 /** Alerts from driving events, fault codes and phones gone quiet; new ones arrive live. */
 @Component({
   selector: 'app-alerts',
-  imports: [DecimalPipe, FormsModule, TranslatePipe, AppDatePipe, PageHeaderComponent],
+  imports: [DecimalPipe, FormsModule, RouterLink, TranslatePipe, AppDatePipe, PageHeaderComponent],
   changeDetection: ChangeDetectionStrategy.Eager,
   template: `
     <div class="page">
@@ -48,6 +49,7 @@ import { SEVERITY_TONE } from '../../shared/map';
                     <td>
                       @if (a.code) { <span class="mono ltr">{{ a.code }}</span> }
                       @else if (a.type === 'SPEEDING' && a.value !== null) { <span class="ltr">{{ a.value | number: '1.0-0' }} km/h</span> }
+                      @else if (a.type === 'FUEL_GAP' && a.value !== null) { <a routerLink="/fuel">{{ 'FUEL.GAP_DETAIL' | translate: { litres: (a.value | number: '1.0-1') } }}</a> }
                       @else { — }
                       @if (a.lat !== null && a.lon !== null) {
                         <a style="margin-inline-start: 8px" target="_blank" rel="noopener" [href]="'https://www.openstreetmap.org/?mlat=' + a.lat + '&mlon=' + a.lon + '#map=17/' + a.lat + '/' + a.lon">
@@ -75,7 +77,7 @@ export class AlertsComponent implements OnInit {
   private readonly live = inject(LiveService);
   private readonly toast = inject(ToastService);
 
-  readonly types = ['CRASH', 'SPEEDING', 'HARSH_BRAKE', 'HARSH_ACCEL', 'FAULT', 'DTC', 'TRACKING_GAP', 'OFFLINE'];
+  readonly types = ['CRASH', 'SPEEDING', 'HARSH_BRAKE', 'HARSH_ACCEL', 'FAULT', 'DTC', 'TRACKING_GAP', 'OFFLINE', 'FUEL_GAP'];
   readonly severityTone = SEVERITY_TONE;
   readonly view = signal<'open' | 'all'>('open');
   readonly type = signal('');
