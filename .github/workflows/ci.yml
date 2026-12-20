@@ -1,0 +1,49 @@
+# Tests the API (against a real PostgreSQL) and builds the Angular dashboard on every push and pull request.
+name: CI
+
+on:
+  push:
+    branches: [main, develop]
+  pull_request:
+
+jobs:
+  backend:
+    name: API tests
+    runs-on: ubuntu-latest
+    services:
+      postgres:
+        image: postgres:16
+        env:
+          POSTGRES_DB: drivefleet
+          POSTGRES_PASSWORD: ci-only-password
+        ports: ['5432:5432']
+        options: >-
+          --health-cmd "pg_isready -U postgres" --health-interval 5s --health-timeout 5s --health-retries 10
+    env:
+      DB_URL: jdbc:postgresql://localhost:5432/drivefleet
+      DB_USERNAME: postgres
+      DB_PASSWORD: ci-only-password
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '21'
+          cache: maven
+      - run: mvn -B -ntp verify
+
+  frontend:
+    name: Dashboard (Angular)
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: src/webapp/fleet
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version-file: src/webapp/fleet/.node-version
+          cache: npm
+          cache-dependency-path: src/webapp/fleet/package-lock.json
+      - run: npm ci
+      - run: npx ng build
