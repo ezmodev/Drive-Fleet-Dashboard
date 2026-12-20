@@ -3,6 +3,7 @@ import { RouterLink } from '@angular/router';
 import { TranslatePipe } from '@ngx-translate/core';
 import { AuthService } from '../core/auth.service';
 import { LanguageService } from '../core/language.service';
+import { LiveService } from '../core/live.service';
 import { InitialsPipe } from '../shared/pipes';
 
 @Component({
@@ -22,6 +23,16 @@ import { InitialsPipe } from '../shared/pipes';
       }
 
       <div class="grow"></div>
+
+      @if (isManager) {
+        <span class="pill live-pill" [class.off]="!live.connected()" [title]="(live.connected() ? 'HEADER.LIVE_ON' : 'HEADER.LIVE_OFF') | translate">
+          <span class="live-dot"></span><b>{{ (live.connected() ? 'HEADER.LIVE' : 'HEADER.LIVE_OFF') | translate }}</b>
+        </span>
+        <a class="btn-icon bell" routerLink="/alerts" [title]="'NAV.ALERTS' | translate" [attr.aria-label]="'NAV.ALERTS' | translate">
+          <i class="bi bi-bell"></i>
+          @if (live.openAlertCount()) { <span class="bell-badge">{{ live.openAlertCount() > 99 ? '99+' : live.openAlertCount() }}</span> }
+        </a>
+      }
 
       <button type="button" class="pill lang" (click)="language.toggle()" [title]="'HEADER.LANGUAGE' | translate">
         <i class="bi bi-translate"></i>
@@ -60,6 +71,13 @@ import { InitialsPipe } from '../shared/pipes';
     .topbar { height: var(--header-height); background: var(--surface); border-bottom: 1px solid var(--border); display: flex; align-items: center; gap: 12px; padding: 0 20px; position: sticky; top: 0; z-index: 1000; }
     .pill { display: inline-flex; align-items: center; gap: 10px; height: 44px; padding: 0 14px; border-radius: 12px; border: 1px solid var(--border); background: var(--surface-alt); font: inherit; color: var(--text); cursor: pointer; }
     .pill:hover { border-color: var(--border-strong); background: var(--surface); }
+    .live-pill { cursor: default; color: var(--success); background: var(--success-bg); border-color: transparent; height: 36px; }
+    .live-pill.off { color: var(--text-muted); background: var(--surface-alt); }
+    .live-dot { width: 8px; height: 8px; border-radius: 50%; background: currentColor; }
+    .live-pill:not(.off) .live-dot { animation: live-pulse 1.6s ease-in-out infinite; }
+    @keyframes live-pulse { 50% { opacity: .35; } }
+    .bell { position: relative; font-size: 19px; }
+    .bell-badge { position: absolute; top: 2px; inset-inline-end: 0; min-width: 18px; height: 18px; padding: 0 5px; border-radius: 9px; background: var(--danger); color: #fff; font-size: 11px; font-weight: 700; display: grid; place-items: center; }
     .pill-text { display: flex; flex-direction: column; line-height: 1.15; text-align: start; }
     .pill-text small { color: var(--text-muted); font-size: 11px; }
     .pill-text b { font-size: 13.5px; max-width: 220px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
@@ -77,6 +95,8 @@ export class HeaderComponent {
 
   readonly auth = inject(AuthService);
   readonly language = inject(LanguageService);
+  readonly live = inject(LiveService);
+  readonly isManager = this.auth.hasAnyRole(['MANAGER']);
   readonly open = signal(false);
   private readonly host = inject(ElementRef);
 

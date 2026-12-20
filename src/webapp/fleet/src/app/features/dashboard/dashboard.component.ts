@@ -8,8 +8,7 @@ import { Driver, Vehicle } from '../../core/models';
 import { PageHeaderComponent } from '../../shared/ui.components';
 
 /**
- * Fleet overview. Live map, trips and alerts come in the next slices (they need the telemetry API);
- * for now it shows the fleet's setup and what is still missing before the first shift.
+ * Fleet overview: the fleet's setup, what is still missing before the first shift, and the way to the live map.
  */
 @Component({
   selector: 'app-dashboard',
@@ -50,6 +49,10 @@ import { PageHeaderComponent } from '../../shared/ui.components';
             <i class="bi bi-map"></i>
             <h4>{{ 'DASHBOARD.LIVE_SOON' | translate }}</h4>
             <p class="muted">{{ 'DASHBOARD.LIVE_SOON_TEXT' | translate }}</p>
+            <div class="d-flex gap-2 justify-content-center">
+              <a class="btn btn-primary" routerLink="/live"><i class="bi bi-geo-alt"></i>{{ 'DASHBOARD.OPEN_LIVE' | translate }}</a>
+              <a class="btn btn-light" routerLink="/alerts"><i class="bi bi-bell"></i>{{ 'DASHBOARD.OPEN_ALERTS' | translate }}</a>
+            </div>
           </div>
         </div>
       }

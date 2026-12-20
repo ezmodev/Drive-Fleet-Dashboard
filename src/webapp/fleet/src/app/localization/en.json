@@ -29,13 +29,19 @@
     "SETTINGS": "Settings",
     "MENU": "Menu",
     "TOGGLE": "Toggle sidebar",
-    "COLLAPSE": "Collapse"
+    "COLLAPSE": "Collapse",
+    "LIVE_MAP": "Live map",
+    "ALERTS": "Alerts",
+    "TRIPS": "Trips & scores"
   },
   "HEADER": {
     "COMPANY": "Company",
     "LANGUAGE": "Language",
     "CHANGE_PASSWORD": "Change password",
-    "LOGOUT": "Sign out"
+    "LOGOUT": "Sign out",
+    "LIVE": "Live",
+    "LIVE_ON": "Receiving live updates",
+    "LIVE_OFF": "Reconnecting…"
   },
   "AUTH": {
     "WELCOME": "Welcome back",
@@ -93,8 +99,10 @@
     "STEP_DRIVER": "Add drivers with a user name and password",
     "STEP_ASSIGN": "Give each driver a vehicle",
     "STEP_APP": "The driver installs the app, signs in and pairs the adapter",
-    "LIVE_SOON": "Live map is coming next",
-    "LIVE_SOON_TEXT": "Once drivers start shifts from the app, their vehicles, trips and alerts will show here."
+    "LIVE_SOON": "See your fleet live",
+    "LIVE_SOON_TEXT": "Drivers on shift, their vehicles and alerts update on the live map as the app sends them.",
+    "OPEN_LIVE": "Open the live map",
+    "OPEN_ALERTS": "Open alerts"
   },
   "VEHICLES": {
     "TITLE": "Vehicles",
@@ -192,6 +200,23 @@
       "5": "Fri",
       "6": "Sat",
       "7": "Sun"
+    },
+    "LIVE_STATUS": {
+      "DRIVING": "Driving",
+      "ON_SHIFT": "On shift",
+      "OFFLINE": "Offline",
+      "OFF_SHIFT": "Off shift"
+    },
+    "ALERT": {
+      "CRASH": "Possible crash",
+      "SPEEDING": "Speeding",
+      "FAULT": "Engine fault",
+      "HARSH_BRAKE": "Harsh braking",
+      "HARSH_ACCEL": "Harsh acceleration",
+      "TRACKING_GAP": "Tracking gap",
+      "DTC": "Fault code",
+      "OFFLINE": "Phone offline",
+      "IDLING": "Idling"
     }
   },
   "ERRORS": {
@@ -228,5 +253,60 @@
     "TIMEZONE": "Unknown time zone, e.g. Africa/Cairo",
     "DAYS": "Pick at least one valid day",
     "HOURS": "Start and end must be different"
+  },
+  "LIVE": {
+    "TITLE": "Live map",
+    "SUBTITLE": "Where your drivers are right now",
+    "SEARCH": "Driver or plate…",
+    "NO_VEHICLE": "No vehicle",
+    "EMPTY": "No driver has started a shift yet",
+    "EMPTY_TEXT": "Drivers appear here once they sign in to the app and start a shift.",
+    "BATTERY": "Phone battery",
+    "ADAPTER": "Adapter"
+  },
+  "ALERTS": {
+    "TITLE": "Alerts",
+    "SUBTITLE": "Crashes, speeding, harsh driving, faults and phones gone quiet",
+    "OPEN": "Open alerts",
+    "ALL": "All alerts",
+    "ANY_TYPE": "Any type",
+    "TYPE": "Alert",
+    "AT": "Time",
+    "DRIVER": "Driver",
+    "VEHICLE": "Vehicle",
+    "DETAIL": "Detail",
+    "MAP": "Map",
+    "ACK": "Mark as seen",
+    "EMPTY": "No alerts"
+  },
+  "TRIPS": {
+    "TITLE": "Trips & scores",
+    "SUBTITLE": "Every trip with distance, fuel and driving score",
+    "DETAIL": "Trip",
+    "COUNT": "Trips",
+    "TOTAL_KM": "Kilometres",
+    "TOTAL_LITRES": "Litres",
+    "AVG_SCORE": "Average score",
+    "ALL_DRIVERS": "All drivers",
+    "STARTED": "Started",
+    "DRIVER": "Driver",
+    "VEHICLE": "Vehicle",
+    "DURATION": "Duration",
+    "KM": "km",
+    "LITRES": "Litres",
+    "EVENTS": "Events",
+    "SCORE": "Score",
+    "HARSH": "Harsh braking and acceleration",
+    "OVER_SPEED": "Over the speed limit",
+    "EMPTY": "No trips in these days",
+    "SUMMARY": "Summary",
+    "MAX_KMH": "Top speed (km/h)",
+    "HARSH_BRAKES": "Harsh braking",
+    "HARSH_ACCELS": "Harsh acceleration",
+    "IDLE": "Idling",
+    "FUEL_METHOD": "Fuel measured by",
+    "NO_EVENTS": "No events on this trip",
+    "START": "Start",
+    "END": "End"
   }
 }

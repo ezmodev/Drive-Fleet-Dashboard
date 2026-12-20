@@ -489,3 +489,10 @@ a.kpi:hover { box-shadow: var(--shadow); transform: translateY(-1px); }
 
 /* insurance split on invoices (INSURANCE add-on) */
 .ins-box, .ins-split { display: grid; gap: 6px; margin-top: 10px; padding-top: 10px; border-top: 1px dashed var(--border); }
+
+/* ---------------------------------------------------------- map markers (Leaflet divIcon) */
+.vehicle-marker { position: relative; }
+.vehicle-marker .vm-dot { position: absolute; inset: 3px; border-radius: 50%; border: 3px solid #fff; box-shadow: 0 1px 4px rgba(15, 29, 58, .45); }
+.vehicle-marker .vm-arrow { position: absolute; inset: -9px; pointer-events: none; }
+.vehicle-marker .vm-arrow::before { content: ''; position: absolute; top: 0; left: 50%; margin-left: -5px; border: 5px solid transparent; border-bottom: 7px solid #0f1d3a; }
+.leaflet-container { font: inherit; }

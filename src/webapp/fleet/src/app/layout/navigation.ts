@@ -15,7 +15,12 @@ export interface NavGroup {
 export const NAVIGATION: NavGroup[] = [
   {
     label: 'NAV.MAIN',
-    items: [{ label: 'NAV.DASHBOARD', icon: 'bi-speedometer2', route: '/dashboard' }]
+    items: [
+      { label: 'NAV.DASHBOARD', icon: 'bi-speedometer2', route: '/dashboard' },
+      { label: 'NAV.LIVE_MAP', icon: 'bi-geo-alt', route: '/live', roles: ['MANAGER'] },
+      { label: 'NAV.ALERTS', icon: 'bi-bell', route: '/alerts', roles: ['MANAGER'] },
+      { label: 'NAV.TRIPS', icon: 'bi-signpost-split', route: '/trips', roles: ['MANAGER'] }
+    ]
   },
   {
     label: 'NAV.FLEET',

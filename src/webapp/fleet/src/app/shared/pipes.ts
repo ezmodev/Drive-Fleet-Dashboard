@@ -40,7 +40,7 @@ export class MoneyPipe implements PipeTransform {
 export class AppDatePipe implements PipeTransform {
   private readonly language = inject(LanguageService);
 
-  transform(value: string | null | undefined, mode: 'date' | 'datetime' | 'time' | 'month' = 'date'): string {
+  transform(value: string | null | undefined, mode: 'date' | 'datetime' | 'time' | 'clock' | 'month' = 'date'): string {
     if (!value) {
       return '—';
     }
@@ -53,6 +53,9 @@ export class AppDatePipe implements PipeTransform {
     const date = new Date(value.length === 10 ? `${value}T00:00:00` : value);
     if (Number.isNaN(date.getTime())) {
       return value;
+    }
+    if (mode === 'clock') {
+      return new Intl.DateTimeFormat(this.language.locale, { hour: 'numeric', minute: '2-digit', second: '2-digit' }).format(date);
     }
     const options: Intl.DateTimeFormatOptions = mode === 'datetime'
       ? { year: 'numeric', month: 'short', day: 'numeric', hour: 'numeric', minute: '2-digit' }

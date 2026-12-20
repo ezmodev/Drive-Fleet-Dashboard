@@ -16,6 +16,10 @@ export const routes: Routes = [
     children: [
       { path: '', pathMatch: 'full', redirectTo: 'dashboard' },
       { path: 'dashboard', loadComponent: () => import('./features/dashboard/dashboard.component').then(m => m.DashboardComponent) },
+      { path: 'live', data: { roles: MANAGER }, loadComponent: () => import('./features/live/live-map.component').then(m => m.LiveMapComponent) },
+      { path: 'alerts', data: { roles: MANAGER }, loadComponent: () => import('./features/alerts/alerts.component').then(m => m.AlertsComponent) },
+      { path: 'trips', data: { roles: MANAGER }, loadComponent: () => import('./features/trips/trips-list.component').then(m => m.TripsListComponent) },
+      { path: 'trips/:id', data: { roles: MANAGER }, loadComponent: () => import('./features/trips/trip-detail.component').then(m => m.TripDetailComponent) },
       { path: 'profile', loadComponent: () => import('./features/auth/profile.component').then(m => m.ProfileComponent) },
       { path: 'vehicles', data: { roles: MANAGER }, loadComponent: () => import('./features/vehicles/vehicles-list.component').then(m => m.VehiclesListComponent) },
       { path: 'vehicles/new', data: { roles: MANAGER }, loadComponent: () => import('./features/vehicles/vehicle-form.component').then(m => m.VehicleFormComponent) },

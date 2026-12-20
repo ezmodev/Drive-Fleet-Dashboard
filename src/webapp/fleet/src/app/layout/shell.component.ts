@@ -1,7 +1,8 @@
-import { Component, OnInit, inject, signal, ChangeDetectionStrategy } from '@angular/core';
+import { Component, OnDestroy, OnInit, inject, signal, ChangeDetectionStrategy } from '@angular/core';
 import { RouterOutlet } from '@angular/router';
 import { AuthService } from '../core/auth.service';
 import { ApiService } from '../core/api.service';
+import { LiveService } from '../core/live.service';
 import { SessionUser } from '../core/models';
 import { HeaderComponent } from './header.component';
 import { SidebarComponent } from './sidebar.component';
@@ -26,15 +27,23 @@ const COLLAPSED_KEY = 'fleet.sidebar.collapsed';
   changeDetection: ChangeDetectionStrategy.Eager,
   styles: [`.mobile-backdrop { position: fixed; inset: 0; background: rgba(15,23,42,.45); z-index: 1050; }`]
 })
-export class ShellComponent implements OnInit {
+export class ShellComponent implements OnInit, OnDestroy {
   readonly collapsed = signal(this.restoreCollapsed());
   readonly mobileOpen = signal(false);
   private readonly auth = inject(AuthService);
   private readonly api = inject(ApiService);
+  private readonly live = inject(LiveService);
 
   ngOnInit(): void {
     // refresh the cached profile (name or roles may have changed since sign-in)
     this.api.get<SessionUser>('/auth/me').subscribe(user => this.auth.updateUser(user));
+    if (this.auth.hasAnyRole(['MANAGER'])) {
+      this.live.start();
+    }
+  }
+
+  ngOnDestroy(): void {
+    this.live.stop();
   }
 
   toggleCollapse(): void {

@@ -80,3 +80,75 @@ export interface DriverAssignment {
   fromAt: string;
   toAt: string | null;
 }
+
+// ------------------------------------------------------------------ tracking (live map, alerts, trips)
+
+export type LiveStatus = 'DRIVING' | 'ON_SHIFT' | 'OFFLINE' | 'OFF_SHIFT';
+
+export interface LiveDriver {
+  driverId: number;
+  driverName: string;
+  vehicleId: number | null;
+  plate: string | null;
+  shiftId: string | null;
+  tripId: string | null;
+  status: LiveStatus;
+  positionAt: string | null;
+  lat: number | null;
+  lon: number | null;
+  kmh: number | null;
+  hdg: number | null;
+  heartbeatAt: string | null;
+  bluetooth: string | null;
+  gps: string | null;
+  batteryPct: number | null;
+  charging: boolean | null;
+  appVersion: string | null;
+  queueSize: number | null;
+}
+
+export type AlertType = 'CRASH' | 'SPEEDING' | 'FAULT' | 'HARSH_BRAKE' | 'HARSH_ACCEL' | 'TRACKING_GAP' | 'DTC' | 'OFFLINE';
+export type Severity = 'HIGH' | 'MEDIUM' | 'LOW';
+
+export interface FleetAlert {
+  id: number;
+  type: AlertType;
+  severity: Severity;
+  at: string;
+  driverId: number | null;
+  driverName: string | null;
+  vehicleId: number | null;
+  plate: string | null;
+  lat: number | null;
+  lon: number | null;
+  value: number | null;
+  code: string | null;
+  acknowledgedAt: string | null;
+}
+
+export interface Trip {
+  id: string;
+  shiftId: string;
+  driverId: number;
+  driverName: string;
+  vehicleId: number | null;
+  plate: string | null;
+  startedAt: string;
+  endedAt: string | null;
+  meters: number | null;
+  litres: number | null;
+  fuelMethod: string | null;
+  maxKmh: number | null;
+  harshBrakes: number | null;
+  harshAccels: number | null;
+  overSpeedCount: number | null;
+  overSpeedSeconds: number | null;
+  idleSeconds: number | null;
+  score: number | null;
+}
+
+export interface TripDetail {
+  trip: Trip;
+  route: { t: string; lat: number; lon: number; kmh: number | null }[];
+  events: { id: string; type: string; t: string; lat: number | null; lon: number | null; value: number | null; durationSeconds: number | null; code: string | null }[];
+}
