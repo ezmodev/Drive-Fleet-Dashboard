@@ -1,6 +1,7 @@
 # Drive Fleet driver app API, v1 (draft, 2026-12-19)
 
-Status (2026-12-20): everything below is built in Drive-Fleet-Dashboard (github.com/ezmodev/Drive-Fleet-Dashboard), except fuel fill-ups.
+Status (2026-12-20): everything below is built in Drive-Fleet-Dashboard (github.com/ezmodev/Drive-Fleet-Dashboard).
+Changed 2026-12-20: fuel fill-ups added (two calls: JSON, then the receipt photo; not one multipart call).
 
 Proposed by the mobile thread for DRIVE-18. The backend thread owns the server side; change it here and tell the mobile thread.
 
@@ -15,7 +16,8 @@ Proposed by the mobile thread for DRIVE-18. The backend thread owns the server s
 - Writes that repeat an id already stored answer `202 {"accepted":true,"duplicate":true}`; the phone treats that as sent.
 - 422 = the server will never store this write; drop it from the queue (count it in heartbeat `rejected`). Codes:
   `UNKNOWN_SHIFT` (not this driver's shift, or never sent), `UNKNOWN_TRIP`, `UNKNOWN_VEHICLE` (not in the company),
-  `OUTSIDE_SHIFT` (a time outside the shift's window, see Telemetry).
+  `OUTSIDE_SHIFT` (a time outside the shift's window, see Telemetry), `UNKNOWN_FILLUP` (receipt for a fill-up this
+  driver never sent).
 - 409 `ID_TAKEN`: a phone-made id that another driver already used (should never happen with random UUIDs).
 - 400: a time more than 5 minutes in the future, or before 2025.
 
@@ -75,10 +77,33 @@ POST /heartbeat
 -> 204
 No heartbeat or point for 5 minutes during an open shift = the dashboard shows the driver OFFLINE and raises one alert.
 
+## Fuel fill-ups (with receipt photo)
+Two separate calls, each queued and retried on its own, so a slow photo never holds back the fill-up:
+
+POST /fuel-fillups
+{"id":"uuid","vehicleId":42|null,"filledAt":...,"litres":38.5,"amount":789.25|null,"odometerKm":120500|null,
+ "fullTank":true,"station":"Wataniya Nasr City"|null,"note":"..."|null,"lat":30.05|null,"lon":31.24|null}
+-> 202 {"accepted":true,"duplicate":false}
+  vehicleId null = the driver's current vehicle (422 UNKNOWN_VEHICLE if the driver has none). litres 0.5..2000,
+  amount = money paid (EGP), station up to 80 chars, note up to 300. filledAt: not in the future, not before 2025;
+  no shift needed (fill-ups may happen off shift). fullTank: default true; say false when the driver did not fill to
+  full, because only full-to-full fill-ups can be compared with the engine. A repeat of the id is a duplicate.
+
+PUT /fuel-fillups/{id}/receipt     body = the photo itself, Content-Type image/jpeg (or image/png, image/webp)
+-> 204   Send it after the POST above was accepted. Sending it again replaces it.
+  At most 5 MB, but please send a JPEG of at most 1600 px on the long side, quality ~80 (about 200-400 KB).
+  400 RECEIPT_TOO_LARGE / RECEIPT_NOT_IMAGE (checked by content, not by the header) and 422 UNKNOWN_FILLUP:
+  drop it from the queue. 415 = wrong Content-Type.
+
+What the server does with it: the dashboard's Fuel page compares the litres paid for with (a) the fuel the trips
+measured since the vehicle's previous full-tank fill-up and (b) how much the OBD fuel level (`fuelPct`, times the
+vehicle's tank size set by the manager) rose within 2 hours around filledAt. Paying more than the company's fuel gap %
+above either one raises one FUEL_GAP alert, 2 hours after filledAt. So the phone should keep reading `fuelPct`
+(PID 2F) when the car supports it, and send trip litres.
+
 ## Dashboard side (manager cookie; for reference)
-GET /live (drivers with status DRIVING|ON_SHIFT|OFFLINE|OFF_SHIFT and last position) · GET /live/stream (SSE events
+GET /fuel-fillups (?vehicleId&driverId&from&to, default last 30 days: fill-ups with their check + per-vehicle totals) ·
+GET /fuel-fillups/{id}/receipt · DELETE /fuel-fillups/{id} · POST /fuel-fillups also works from the dashboard (vehicleId
+required, driverId optional) · GET /live (drivers with status DRIVING|ON_SHIFT|OFFLINE|OFF_SHIFT and last position) · GET /live/stream (SSE events
 "driver" and "alert") · GET /alerts?open=true · POST /alerts/{id}/ack · GET /shifts, /trips (?driverId&vehicleId&from&to,
 ISO times, default last 7 days) · GET /trips/{id} (route + events) · GET /vehicles/{id}/dtcs
-
-## Later (not in this first app PR)
-POST /fuel-fillups (multipart: json + receipt photo)

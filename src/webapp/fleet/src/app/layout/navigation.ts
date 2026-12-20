@@ -19,7 +19,8 @@ export const NAVIGATION: NavGroup[] = [
       { label: 'NAV.DASHBOARD', icon: 'bi-speedometer2', route: '/dashboard' },
       { label: 'NAV.LIVE_MAP', icon: 'bi-geo-alt', route: '/live', roles: ['MANAGER'] },
       { label: 'NAV.ALERTS', icon: 'bi-bell', route: '/alerts', roles: ['MANAGER'] },
-      { label: 'NAV.TRIPS', icon: 'bi-signpost-split', route: '/trips', roles: ['MANAGER'] }
+      { label: 'NAV.TRIPS', icon: 'bi-signpost-split', route: '/trips', roles: ['MANAGER'] },
+      { label: 'NAV.FUEL', icon: 'bi-fuel-pump', route: '/fuel', roles: ['MANAGER'] }
     ]
   },
   {

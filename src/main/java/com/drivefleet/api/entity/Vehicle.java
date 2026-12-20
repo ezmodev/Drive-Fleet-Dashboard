@@ -45,6 +45,10 @@ public class Vehicle extends BasicAuditing<Long> {
     @Column(name = "ENGINE_LITRES", precision = 4, scale = 2)
     private BigDecimal engineLitres;
 
+    /** Fuel tank size; turns the OBD fuel level (%) into litres for the fuel gap check. */
+    @Column(name = "TANK_LITRES", precision = 6, scale = 1)
+    private BigDecimal tankLitres;
+
     @Column(name = "ODOMETER_KM")
     private Integer odometerKm;
 

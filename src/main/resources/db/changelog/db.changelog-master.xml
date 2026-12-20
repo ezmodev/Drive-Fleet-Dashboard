@@ -10,4 +10,5 @@
     <include file="db/changelog/V__1_core_schema.sql"/>
     <include file="db/changelog/V__2_roles.sql"/>
     <include file="db/changelog/V__3_tracking.sql"/>
+    <include file="db/changelog/V__4_fuel.sql"/>
 </databaseChangeLog>

@@ -51,12 +51,18 @@ const ADAPTER_PATTERN = /^([0-9A-Fa-f]{2}[:-]){5}[0-9A-Fa-f]{2}$/;
               <input id="engineLitres" class="input" type="number" step="0.1" formControlName="engineLitres" />
               <app-field-error [control]="form.controls.engineLitres" />
             </div>
-            <div class="field span-6">
+            <div class="field span-4">
+              <label for="tankLitres">{{ 'VEHICLES.TANK' | translate }}</label>
+              <input id="tankLitres" class="input" type="number" step="1" formControlName="tankLitres" />
+              <div class="field-hint">{{ 'VEHICLES.TANK_HINT' | translate }}</div>
+              <app-field-error [control]="form.controls.tankLitres" />
+            </div>
+            <div class="field span-4">
               <label for="odometerKm">{{ 'VEHICLES.ODOMETER' | translate }}</label>
               <input id="odometerKm" class="input" type="number" formControlName="odometerKm" />
               <app-field-error [control]="form.controls.odometerKm" />
             </div>
-            <div class="field span-6">
+            <div class="field span-4">
               <label for="adapterAddress">{{ 'VEHICLES.ADAPTER' | translate }}</label>
               <input id="adapterAddress" class="input ltr mono" formControlName="adapterAddress" placeholder="00:1D:A5:68:98:8B" />
               <div class="field-hint">{{ 'VEHICLES.ADAPTER_HINT' | translate }}</div>
@@ -87,6 +93,7 @@ export class VehicleFormComponent implements OnInit {
     year: [null as number | null, [Validators.min(1980), Validators.max(2100)]],
     fuelType: ['PETROL' as FuelType, Validators.required],
     engineLitres: [null as number | null, [Validators.min(0.5), Validators.max(20)]],
+    tankLitres: [null as number | null, [Validators.min(10), Validators.max(2000)]],
     odometerKm: [null as number | null, [Validators.min(0), Validators.max(5_000_000)]],
     adapterAddress: ['', Validators.pattern(ADAPTER_PATTERN)]
   });
